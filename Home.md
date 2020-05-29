@@ -110,4 +110,21 @@ The above tells us that in order to have one sample per baud (one sample per sym
 ### Demodulation
 There is a fair bit of magic in the GFSK demod block in GNU Radio.  The real pain with demod is time and frequency synchronization.  If not for this lovely GNU Radio block, this overview would be much longer.  But, thanks to the wonderful people at the GNU Radio Foundation, we get to take the easy way out!
 
-We will use the GFSK demod block to time and frequency sync the samples, as well as 
+We will use the GFSK demod block to time and frequency sync the samples for us.  The output of this block is one byte per bit.  That means that there are two possible byte values \x00 and \x01.  You could pack the bits now, but that will just make life harder down the road.  For now we will just save the raw \x00 and \x01 bytes to a file.
+
+![](https://i.imgur.com/POasMFQ.jpg)
+
+The only parameter you need to change is the samples per symbol which is 5 (from earlier)
+
+## Shell Time
+We are now done with GNU Radio and it's time to parse the bits.  Step one is to visualize the bits somehow.  The way I like to do things is with `gnome-terminal`.  It has the ability to resize the word wrapping as you resize the terminal, so you can start to see patterns in the bits.  A lot of other terminals don't do that :(
+
+But, the data in the output file is garbage that the terminal can't display.  We can use `sed` to fix that problem
+
+`sed 's/\x00/0/g;s/\x01/1/g' /path/to/output_file`
+
+![](https://i.imgur.com/guBdRhz.jpg)
+
+Now, I love a wall of binary as much as the next guy, but we can do better.  Most terminals can display some funky characters, and we need something that really stands out as a 1 or 0.  I found that ASCII 219 does a great job https://theasciicode.com.ar/extended-ascii-code/block-graphic-character-ascii-code-219.html.  To make this work I go to that page, select the character at the top, copy, and then paste into the '0' or '1' of the sed command (can't paste here as it wouldn't look right)
+
+![](https://i.imgur.com/pUwCGzo.jpg)
