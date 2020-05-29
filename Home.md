@@ -138,3 +138,11 @@ Looks a lot better now!  It'll look even better if you flip the 1 and 0 values i
 ![](https://i.imgur.com/w0Vqgmf.jpg)
 
 That's a lot cleaner :)
+
+Now is a good time to talk about ASCII.  All of the normal printable English letters are < decimal 127.  That means that of the 8 bits in an ASCII byte, the top bit is always zero for printable characters.  If you look at the data starting at one of the solid vertical columns, you'll see the following pattern
+
+`10XXXXXXX0` 
+
+Where `X` is a changing bit.  Keep in mind that we don't yet know if our assumptions over what is a 1 and what is a 0 are correct!  But, there's very definitely the chance that bits (zero based, from the left) 1-8, or 2-9 are ASCII (would need to reverse the ASCII bits)
+
+So, the easy thing here is to do a `take-skip`.  The idea is that you take M bits, skip N bits.  In this case it would be take 8 skip 2 (for our 10-bit frame).  Then you would just need to adjust which bit you start at to account for alignment.  This all assumes that the data is continuous as this method will garble the data if you ever lose sync with the data, or if something else is transmitted that throws off the alignment.
