@@ -49,4 +49,32 @@ Now that the signal is roughly centered, we can filter out all the things around
 ![](https://i.imgur.com/EKlzLgW.jpg)
 ![](https://i.imgur.com/1uDIdds.jpg)
 
-Notice that two more Qt range blocks were added.  These control the transition width (how sharp the falloff of the filter is) and the bandwidth (frequency at which the filter begins rejecting energy).
+Notice that two more Qt range blocks were added.  These control the transition width (how sharp the falloff of the filter is) and the bandwidth (frequency at which the filter begins rejecting energy).  
+
+The filter bandwidth was chosen just by eyeballing and trying to fit the signal inside the passband of the filter with a little bit of room on either side.  Tighten the filter too much and demod will fail (as you're filtering out data)
+
+### Signal Type
+We still don't know what this thing is.  But, now we have it cornered, and we can poke at it with sharp sticks until it tells us exactly what it is.
+
+Going back to Baudline, if you knock the FFT size down the the lowest value of 128 samples, you will see the following
+
+![](https://i.imgur.com/R0dGPph.jpg)
+
+Look closely and you'll see a little tiny square wave running vertically on the left side.  That, my friends, is an FSK.  
+
+A pretty easy way to validate that hypothesis is to use the quadrature demod block (basically arctan) and see if we get a square wave looking signal on the output.
+
+![](https://i.imgur.com/MjhlqHj.jpg)
+![](https://i.imgur.com/33Lj7gK.jpg)
+
+The gain parameter isn't important as it just scales the Y axis, plus, this is just for a sanity check.
+
+Anyway, that's a decent square wave.  So it's safe to assume at this point that we have an FSK!
+
+### FSK Parameters
+The only parameter that really matters at this point is baud rate.  Handily, the quadrature demod output will allow us to measure the baud rate.  
+
+Zooming in a bit on the time plot shows several peaks and troughs.  Find a spot where there is a peak and then an immediate trough.  
+
+![](https://i.imgur.com/DQrPHSL.jpg)
+![](https://i.imgur.com/3H64UUN.jpg)
