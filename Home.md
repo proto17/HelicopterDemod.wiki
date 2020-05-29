@@ -91,3 +91,23 @@ So the baud rate is roughly `1156` Hz.  Rarely are baud rates strange numbers li
 
 ![](https://i.imgur.com/eidhiYD.jpg)
 ![](https://i.imgur.com/72LDeCU.jpg)
+
+Multiplying the current sample by the conjugate of the previous sample will give you the above plot.  I think this will even work if you just multiply the current sample by it's conjugate (no delay) too.  Anyway, the idea is that you look for the first spike in the graph (from left to right).  Here that first spike is dead on 1,200 Hz.  So, that's almost certainly the baud rate.
+
+### Resampling
+Now that we know the baud rate, we need to resample the data down to an integer multiple of the baud rate.  This is necessary for demod.  Now, figuring out the decimation and interpolation factors by hand is annoying.  Thankfully Python has you covered!
+
+`import fractions; fractions.Fraction(1200, 44100)` => `Fraction(4, 147)`
+
+The above tells us that in order to have one sample per baud (one sample per symbol) we need to interpolate by 4, and decimate by 147.  *BUT* that won't work as the demodulation block need multiple samples per symbol so that it can find the best spot to sample.  We'll go with 5 samples per symbol.  That changes the above code to:
+
+`import fractions; fractions.Fraction(1200 * 5, 44100)` => `Fraction(20, 147)`
+
+![](https://i.imgur.com/b525YvM.jpg)
+![](https://i.imgur.com/DzNF3DC.jpg)
+
+
+### Demodulation
+There is a fair bit of magic in the GFSK demod block in GNU Radio.  The real pain with demod is time and frequency synchronization.  If not for this lovely GNU Radio block, this overview would be much longer.  But, thanks to the wonderful people at the GNU Radio Foundation, we get to take the easy way out!
+
+We will use the GFSK demod block to time and frequency sync the samples, as well as 
