@@ -128,3 +128,13 @@ But, the data in the output file is garbage that the terminal can't display.  We
 Now, I love a wall of binary as much as the next guy, but we can do better.  Most terminals can display some funky characters, and we need something that really stands out as a 1 or 0.  I found that ASCII 219 does a great job https://theasciicode.com.ar/extended-ascii-code/block-graphic-character-ascii-code-219.html.  To make this work I go to that page, select the character at the top, copy, and then paste into the '0' or '1' of the sed command (can't paste here as it wouldn't look right)
 
 ![](https://i.imgur.com/pUwCGzo.jpg)
+
+Looks like a bunch of garbage eh?  Well, this is where resizing the display comes in.  Resize the terminal width-wise.  You should see a pattern every 10 characters of resizing
+
+![](https://i.imgur.com/Y43NBzi.jpg)
+
+Looks a lot better now!  It'll look even better if you flip the 1 and 0 values in sed (use the block character for 0)
+
+![](https://i.imgur.com/w0Vqgmf.jpg)
+
+That's a lot cleaner :)
