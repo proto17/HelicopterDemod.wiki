@@ -39,4 +39,14 @@ So this proves that we have the correct channel, and that the conversion to comp
 ### Filtering
 It's pretty easy to see the edges of this signal.  As noted in Baudline it takes up about 1200 Hz of bandwidth.  So the next step is the frequency translate and filter.  
 
-Frequency translation is just a fancy way to say move the bandwidth of interest to be centered a 0 Hz.  Based on eyeballing it in Baudline, the center of the signal is at about 1,660 Hz.  Don't have to be bang on right now.  So the next step is to add a complex multiply to the flow graph to push the signal over a bit.  For this I like to use a Qt slider so that I can move things around in realtime.  Makes life easier if I need to make adjustments
+Frequency translation is just a fancy way to say move the bandwidth of interest to be centered a 0 Hz.  Based on eyeballing it in Baudline, the center of the signal is at about 1,660 Hz.  Don't have to be bang on right now.  So the next step is to add a complex multiply to the flow graph to push the signal over a bit.  For this I like to use a Qt slider so that I can move things around in realtime.  Makes life easier if I need to make adjustments.
+
+![](https://i.imgur.com/8AmDjRl.png)
+![](https://i.imgur.com/H9ZeQ5L.jpg)
+
+Now that the signal is roughly centered, we can filter out all the things around it.  The easiest way to do that is with a low pass filter.
+
+![](https://i.imgur.com/EKlzLgW.jpg)
+![](https://i.imgur.com/1uDIdds.jpg)
+
+Notice that two more Qt range blocks were added.  These control the transition width (how sharp the falloff of the filter is) and the bandwidth (frequency at which the filter begins rejecting energy).
