@@ -20,3 +20,23 @@ Anyway, loading the file into Baudline is pretty easy.  Turn off decompression, 
 After opening the file you should have two different color signals overlaid on top of one another.  This is the part where you figure out which channel to use.  One of the channels will have a signal that's about 1200 Hz wide.  In the image below, it's the blue channel.
 
 ![](https://i.imgur.com/WPqsEZk.jpg)
+
+Open up the input mapping and you should see that (in this case) the blue channel is channel 2
+
+![](https://i.imgur.com/5jTJiDr.jpg)
+
+You could likely strip the first channel out in Baudline, but I used GNU Radio for that part
+
+## GNU Radio
+The next step for me was to create a dumb GNU Radio graph.  The only purpose being to play the samples in a frequency/amplitude plot.
+### First GNU Radio Steps
+First thing to do is add blocks to open the input file, throttle it (this is important if you don't want your system to thrash trying to play the file as fast as possible), deinterleave the samples, extract out just channel 2, convert to complex floats, and then display with the Qt frequency sink
+
+![](https://i.imgur.com/ymxRiy8.jpg)
+![](https://i.imgur.com/GfckivH.jpg)
+
+So this proves that we have the correct channel, and that the conversion to complex floats worked!
+### Filtering
+It's pretty easy to see the edges of this signal.  As noted in Baudline it takes up about 1200 Hz of bandwidth.  So the next step is the frequency translate and filter.  
+
+Frequency translation is just a fancy way to say move the bandwidth of interest to be centered a 0 Hz.  Based on eyeballing it in Baudline, the center of the signal is at about 1,660 Hz.  Don't have to be bang on right now.  So the next step is to add a complex multiply to the flow graph to push the signal over a bit.  For this I like to use a Qt slider so that I can move things around in realtime.  Makes life easier if I need to make adjustments
