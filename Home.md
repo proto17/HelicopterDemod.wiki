@@ -78,3 +78,16 @@ Zooming in a bit on the time plot shows several peaks and troughs.  Find a spot 
 
 ![](https://i.imgur.com/DQrPHSL.jpg)
 ![](https://i.imgur.com/3H64UUN.jpg)
+
+Subtract the two timestamps and take the absolute value
+
+`abs(13.0702-12.2049)` => `0.8652999999999995`
+
+As seen in the images, the times are in milliseconds, so the output value here is also in milliseconds.  We want Hz (samples per second) so we need to take the reciprocal.  First thing is to convert the output value above to seconds by dividing by `1,000` then taking the reciprocal
+
+`1 / 0.0008652999999999995` => `1155.6685542586392`
+
+So the baud rate is roughly `1156` Hz.  Rarely are baud rates strange numbers like that, so it's more likely that the real baud rate is closer to `1000` or `1200` Hz.  To get a better idea, we can try another trick.
+
+![](https://i.imgur.com/eidhiYD.jpg)
+![](https://i.imgur.com/72LDeCU.jpg)
