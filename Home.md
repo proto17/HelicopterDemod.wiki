@@ -183,6 +183,8 @@ A "simple" bash one-liner will help out (added the stderr redirect to shut Pytho
 
 `for i in {0..9}; do clear; echo -e "OFFSET: $i\n\n"; sed 's/\x01/1/g;s/\x00/0/g' output_bits | ./take_skip.py 8 2 $i 2>/dev/null | head --bytes 100; read; done`
 
+The above bash one-liner will try all possible shifts (0 through 9), pausing after each to let you see the output.  Press enter to advance to the next shift.  The current offset is shown at the top of the screen each time you press enter.
+
 ![](https://i.imgur.com/W7yWxUT.jpg)
 
 Above is an example of the wrong offset
