@@ -176,7 +176,7 @@ Save the script above off as `take_skip.py` and make sure it's executable.
 
 The `take` and `skip` fields will always be `8` and `2`.  The `offset` value will change depending on the start bit.  For that reason we will need to step through all 10 possible offsets to find the correct one.  *BUT* there's still the issue of which value really means '1'.  Is it `\x00` or `\x01`?  That means we need to try (at worst) 20 different possibilities.
 
-A "simple" bash one-liner will help out:
+A "simple" bash one-liner will help out (added the stderr redirect to shut Python up):
 
 `for i in {0..9}; do clear; echo -e "OFFSET: $i\n\n"; sed 's/\x01/1/g;s/\x00/0/g' output_bits | ./take_skip.py 8 2 $i 2>/dev/null | head --bytes 100; read; done`
 
@@ -192,5 +192,41 @@ In my case the text dropped out at the final offset
 
 ![](https://i.imgur.com/ZqGbJAV.jpg)
 
-----
-73 columns
+You can now use a command like this to dump out the entire transmission
+
+`sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_skip.py 8 2 N`
+
+Where `N` is the offset that you got from the earlier commands
+
+## Extra Credit
+
+If you look closely you should notice that the length of each transmission is the same.  If you count the number of characters it's 53 starting at `AN` and ending at the `l0` line.  Add in at least on char for newlines and the number comes up to 61.  
+
+Open up the file in `vim`
+
+![](https://i.imgur.com/vz0P2ps.jpg)
+
+In my case the beginning contains some garbage.  Delete any lines up to the first `AN` line.
+
+Then run `%! xxd -cols 61` in `vim`.  You should end up with something like this
+
+![](https://i.imgur.com/DwWP89U.jpg)
+
+Notice that if you let your eyes lose focus you should be able to see a pattern that runs diagonally from top to bottom, left to right.  This means that we don't quite have the correct width. 
+
+Press the 'u' key to undo the `xxd` command, then re-run the `xxd` command, but increase the `-cols` value by some small amount (if you're new to this, step through one at a time)
+
+As you sneak up on the correct width you should start to see a very obvious pattern.  The image below is 1 column off
+
+![](https://i.imgur.com/4Uwcwbk.jpg)
+
+The correct value for my data was 73 columns.
+
+You should notice that the hex `0d0a` shows up a lot.  That's just a carriage return and newline.  Standard stuff.  The thing that's interesting is that at the very end you see `3831 340d 0a03 020d 0a`.  The `3831 34` is just ASCII characters.  Then there is a `0d0a`, but then `0302`.  Looking up ASCII codes `0x03` and `0x02` yields (image from https://www.ascii-code.com/)
+
+![](https://i.imgur.com/5EKgTkb.jpg)
+
+`0x03` is `End of Text` and `0x02` is `Start of Text`.  Neat!  What's more, you can use that pattern to synchronize the raw bits.  Just look for `00000011XX_00000010XX` (added `_` for readability) where `X` is a "don't care" bit.  Now, the actual process for searching for that pattern is a little more involved as you would want to account for bit reversal, and the location of the `X` bits in my example might not be correct.  Just something to think about :)
+
+# Fin
+That's it.  Hopefully you learned something new!
