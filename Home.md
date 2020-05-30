@@ -273,6 +273,10 @@ We know that the pattern `11000000XX01000000XX` shows up before a new message st
 
 Check out the `sync.py` script for details on how it works.
 
+With the new script, the full command to get text is as simple as:
+
+`sed 's/\x00/1/g;s/\x01/0/g' output_bits | python sync.py | python take_skip.py 8 2 0`
+
 # Fin
 That's it.  Hopefully you learned something new!
 
