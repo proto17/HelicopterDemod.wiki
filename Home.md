@@ -206,6 +206,8 @@ Where `N` is the offset that you got from the earlier commands
 
 ## Extra Credit
 
+### Funky Characters
+
 If you look closely you should notice that the length of each transmission is the same.  If you count the number of characters it's 53 starting at `AN` and ending at the `l0` line.  Add in at least on char for newlines and the number comes up to 61.  
 
 Open up the file in `vim`
@@ -233,6 +235,11 @@ You should notice that the hex `0d0a` shows up a lot.  That's just a carriage re
 ![](https://i.imgur.com/5EKgTkb.jpg)
 
 `0x03` is `End of Text` and `0x02` is `Start of Text`.  Neat!  What's more, you can use that pattern to synchronize the raw bits.  Just look for `00000011XX_00000010XX` (added `_` for readability) where `X` is a "don't care" bit.  Now, the actual process for searching for that pattern is a little more involved as you would want to account for bit reversal, and the location of the `X` bits in my example might not be correct.  Just something to think about :)
+
+### Coordinates
+The coordinates don't appear to be completely valid.  The video was of a protest in Denver Colorado (likely near the capitol).  The coordinates appear to be a good 46 km away from downtown which given the angle of the video just cannot be correct.  Not sure what the deal is there.
+
+If you want to plot the coordinates that are received, there is a dumb Python script that generates a KML file with timestamps of a single number incrementing by 1 (no real timestamp).  You can definitely make out an orbit, but the location isn't quite right.  Off by ~ 0.2-3 of a degree in both the lat and long.
 
 # Fin
 That's it.  Hopefully you learned something new!
