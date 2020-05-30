@@ -245,6 +245,8 @@ Example usage of the script: `sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_s
 
 ![](https://i.imgur.com/iR8tArj.jpg)
 
+Also interesting is that the helicopter hit a wormhole at some point and ended up 35 km from it's previous position O.o
+
 # Fin
 That's it.  Hopefully you learned something new!
 
