@@ -241,6 +241,8 @@ The coordinates don't appear to be completely valid.  The video was of a protest
 
 If you want to plot the coordinates that are received, there is a dumb Python script that generates a KML file with timestamps of a single number incrementing by 1 (no real timestamp).  You can definitely make out an orbit, but the location isn't quite right.  Off by ~ 0.2-3 of a degree in both the lat and long.
 
+Example usage of the script: `sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_skip.py 8 2 N | ./to_kml > moocow.kml`
+
 # Fin
 That's it.  Hopefully you learned something new!
 
