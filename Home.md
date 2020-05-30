@@ -250,6 +250,8 @@ Also interesting is that the helicopter hit a wormhole at some point and ended u
 # Fin
 That's it.  Hopefully you learned something new!
 
+I cannot promise that the parameters are perfect, the methods are valid, or the output is correct.  Just a fun exercise that yielded what appear to be some really neat results :)
+
 Are there better ways to do this: Yes.  Oh my sweet Christ yes.  I did this for kicks to see if I could.  There are plenty of tools out there that you could feed the samples to and get immediate output.  I wrote this up because figuring out what something is turns out to be the hardest part.  A lot of the process is just something you hone over time.  Reading the tea leaves.  It's magic.  I wanted to share my (possibly convoluted) process in the hopes that it encourages others to give stuff like this a try.
 
 If you've gotten this far, thank you!  And, go learn GNU Radio!!  The application is amazing, and so are the people that maintain it!
