@@ -146,3 +146,51 @@ Now is a good time to talk about ASCII.  All of the normal printable English let
 Where `X` is a changing bit.  Keep in mind that we don't yet know if our assumptions over what is a 1 and what is a 0 are correct!  But, there's very definitely the chance that bits (zero based, from the left) 1-8, or 2-9 are ASCII (would need to reverse the ASCII bits)
 
 So, the easy thing here is to do a `take-skip`.  The idea is that you take M bits, skip N bits.  In this case it would be take 8 skip 2 (for our 10-bit frame).  Then you would just need to adjust which bit you start at to account for alignment.  This all assumes that the data is continuous as this method will garble the data if you ever lose sync with the data, or if something else is transmitted that throws off the alignment.
+
+I don't know of any command line utilities for this, so I had to write a Python script to take care of it for me.
+
+```
+#!/usr/bin/python
+
+import sys
+
+take = int(sys.argv[1])
+skip = int(sys.argv[2])
+
+offset = int(sys.argv[3])
+
+sys.stdin.read(offset)
+
+chunk_size = take + skip
+
+while 1:
+    data = sys.stdin.read(chunk_size)
+    if len(data) != chunk_size:
+        break
+
+    sys.stdout.write(chr(int(data[0:take][::-1], 2)))
+    sys.stdout.flush()
+```
+
+Save the script above off as `take_skip.py` and make sure it's executable.
+
+The `take` and `skip` fields will always be `8` and `2`.  The `offset` value will change depending on the start bit.  For that reason we will need to step through all 10 possible offsets to find the correct one.  *BUT* there's still the issue of which value really means '1'.  Is it `\x00` or `\x01`?  That means we need to try (at worst) 20 different possibilities.
+
+A "simple" bash one-liner will help out:
+
+`for i in {0..9}; do clear; echo -e "OFFSET: $i\n\n"; sed 's/\x01/1/g;s/\x00/0/g' output_bits | ./take_skip.py 8 2 $i 2>/dev/null | head --bytes 100; read; done`
+
+![](https://i.imgur.com/W7yWxUT.jpg)
+
+Above is an example of the wrong offset
+
+Running through with the command above might result in nothing but garbled data.  So, flip the '0' and '1' values in the `sed` command
+
+`for i in {0..9}; do clear; echo -e "OFFSET: $i\n\n"; sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_skip.py 8 2 $i 2>/dev/null | head --bytes 100; read; done`
+
+In my case the text dropped out at the final offset
+
+![](https://i.imgur.com/ZqGbJAV.jpg)
+
+----
+73 columns
