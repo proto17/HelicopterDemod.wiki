@@ -247,6 +247,20 @@ Example usage of the script: `sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_s
 
 Also interesting is that the helicopter hit a wormhole at some point and ended up 35 km from it's previous position O.o
 
+*EDIT* Turns out that I was not treating the coordinates correctly.  Huge thanks to `Flamewires` for pointing out my mistake.  Here's what needed to happen
+
+Using the example coordinate of `39 4417` we break the `39` off and call that degrees, then take the `44` and treat that as minutes, and finally `17` as a percentage of 60 seconds (call it sec_percent).  Think of `4417` as `44.17` minutes.
+
+To convert that to actual DMS format, we do:
+
+`degrees + (minutes / 60.0) + (((sec_percent / 100.0) * 60) / 3600)`
+
+With the example, the numbers end up being:
+
+`39 + (44 / 60) + (((17 / 100) * 60) / 3600)` => `39.73616666666667`
+
+The `to_kml.py` script has been updated to output correct coordinates
+
 # Fin
 That's it.  Hopefully you learned something new!
 
