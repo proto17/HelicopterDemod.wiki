@@ -99,12 +99,15 @@ Now that we know the baud rate, we need to resample the data down to an integer 
 
 `import fractions; fractions.Fraction(1200, 44100)` => `Fraction(4, 147)`
 
-The above tells us that in order to have one sample per baud (one sample per symbol) we need to interpolate by 4, and decimate by 147.  *BUT* that won't work as the demodulation block need multiple samples per symbol so that it can find the best spot to sample.  We'll go with 5 samples per symbol.  That changes the above code to:
+The above tells us that in order to have one sample per baud (one sample per symbol) we need to interpolate by 4, and decimate by 147.  *BUT* that won't work as the demodulation block need multiple samples per symbol so that it can find the best spot to sample.  We'll go with 5 samples per symbol (really anything between 3 and 6 or 7 is fine).  That changes the above code to:
 
 `import fractions; fractions.Fraction(1200 * 5, 44100)` => `Fraction(20, 147)`
 
 ![](https://i.imgur.com/b525YvM.jpg)
 ![](https://i.imgur.com/DzNF3DC.jpg)
+
+Note that there are some new variables in the graph.  `dec` and `interp`.  These are the decimation and interpolation values for the resampler.  There is also a new variable called `real_rate`.  This is the `samp_rate * interp / dec` (or `44100 * 20 / 147` => `6000` samples per second.  Note that `6000` is just `1200 * 5` where `5` is the number of samples per symbol chosen above.  This new variable (`real_rate`) is used in place of `samp_rate` for all of the blocks after the resampler.  This is because the data went from 44.1 kHz to 1.2 kHz in the resampler and the downstream blocks need to know about that rate change in order to display data and/or process data properly.  In this case the only blocks that actually care about the true sampling rate are the display blocks (time and frequency sinks) as they need to present the correct values on a graph
+
 
 
 ### Demodulation
