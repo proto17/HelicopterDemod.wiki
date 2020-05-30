@@ -261,6 +261,10 @@ With the example, the numbers end up being:
 
 The `to_kml.py` script has been updated to output correct coordinates
 
+Here's the updated Google Earth view of the coordinates:
+
+![](https://i.imgur.com/R1ktUeh.png)
+
 ### Automatic Sync
 
 To make life easier, we can use the pattern (0x03 and 0x02) from earlier to sync up the bits so that all we need to do is run `./take_skip 8 2 0` and not have to worry about manually finding the correct bit offset.
