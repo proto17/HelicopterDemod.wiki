@@ -28,7 +28,8 @@ Open up the input mapping and you should see that (in this case) the blue channe
 You could likely strip the first channel out in Baudline, but I used GNU Radio for that part
 
 ## GNU Radio
-The next step for me was to create a dumb GNU Radio graph.  The only purpose being to play the samples in a frequency/amplitude plot.
+The next step for me was to create a GNU Radio graph
+
 ### First GNU Radio Steps
 First thing to do is add blocks to open the input file, throttle it (this is important if you don't want your system to thrash trying to play the file as fast as possible), deinterleave the samples, extract out just channel 2, convert to complex floats, and then display with the Qt frequency sink
 
