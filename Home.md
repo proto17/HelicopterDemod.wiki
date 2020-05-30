@@ -243,6 +243,8 @@ If you want to plot the coordinates that are received, there is a dumb Python sc
 
 Example usage of the script: `sed 's/\x01/0/g;s/\x00/1/g' output_bits | ./take_skip.py 8 2 N | ./to_kml > moocow.kml`
 
+![](https://i.imgur.com/iR8tArj.jpg)
+
 # Fin
 That's it.  Hopefully you learned something new!
 
