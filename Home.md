@@ -17,7 +17,7 @@ For those of you that have never heard of baudline, go look it up.  It's amazing
 
 Anyway, loading the file into Baudline is pretty easy.  Turn off decompression, set the sample rate to 44100, channels to 2 (not quadrature or flip complex!) and decode format to 8 bit linear (unsigned).
 
-After opening the file you should have two different color signals overlaid on top of one another.  This is the part where you figure out which channel to use.  One of the channels will have a signal that's about 1200 Hz wide.  In the image below, it's the blue channel.
+After opening the file you should have two different color signals overlaid on top of one another.  This is the part where you figure out which channel to use.  One of the channels will have a signal that's about 1200 Hz wide.  In the image below, it's the magenta (or blue if you're color "challenged" like me!) channel.
 
 ![](https://i.imgur.com/WPqsEZk.jpg)
 
